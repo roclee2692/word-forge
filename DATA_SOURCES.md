@@ -4,7 +4,7 @@
 
 | Bundled table | Content and generator | Upstream sources |
 |---|---|---|
-| [`known_en.json`](scripts/known_en.json) | Familiarity headwords based on school and CET-4 lists; see [exporter](research/export_known.py). | [KyleBing/english-vocabulary](https://github.com/KyleBing/english-vocabulary) · [BSD-3-Clause notice](https://github.com/KyleBing/english-vocabulary/blob/731240a848dca14e2cf17510f384312b788863c1/LICENSE) |
+| [`known_en.json`](scripts/known_en.json) | 3,901 general headwords and 1,750 additional CET-4 entries used for familiarity markers; see [exporter](research/export_known.py). | [KyleBing/english-vocabulary](https://github.com/KyleBing/english-vocabulary) · [BSD-3-Clause notice](https://github.com/KyleBing/english-vocabulary/blob/731240a848dca14e2cf17510f384312b788863c1/LICENSE) |
 | [`p2g.json`](scripts/p2g.json) | Aggregate phoneme-to-spelling counts; see [exporter](research/export_p2g.py) and [counting code](research/e0_spelling.py). | [CMUdict notice](https://github.com/cmusphinx/cmudict/blob/master/LICENSE) · [wordfreq: program and data terms](https://github.com/rspeer/wordfreq#redistribution) |
 | [`affix_rel.json`](scripts/affix_rel.json) | Morpheme-boundary proportions and sample counts; see [generator](research/build_affix_rel.py). | [MorphoLex-en terms (CC BY-NC-SA 4.0)](https://github.com/hugomailhot/MorphoLex-en/blob/master/LICENSE.md) · [Sánchez-Gutiérrez et al.](https://doi.org/10.3758/s13428-017-0981-8) |
 

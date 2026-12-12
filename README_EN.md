@@ -8,7 +8,7 @@ For `consolidate`, spot `solid` and picture loose bricks joined into a solid wal
 
 ## Quick start
 
-**Use the skill on its own.** Put [SKILL.md](SKILL.md) in your Claude skills directory, for example `~/.claude/skills/word-forge/SKILL.md`, or upload it as a custom skill where your host supports that. Try “Explain consolidate with one memorable scene” or “Help me tell fare and fair apart.” The Python helper is optional.
+**Install the skill.** For [Claude Code](https://code.claude.com/docs/en/skills), place [SKILL.md](SKILL.md) at `~/.claude/skills/word-forge/SKILL.md`. For [Claude on the web](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills), enable code execution and upload a ZIP whose top-level `word-forge/` folder contains `SKILL.md`. Try “Help me tell fare and fair apart.” An instruction-only ZIP does not mean the Python helper ran. If it did not run, use the skill's manual fallback.
 
 **Run the English helper.** From a checkout, use [uv](https://docs.astral.sh/uv/):
 
@@ -48,11 +48,11 @@ The [skill instructions](SKILL.md) rank candidates by word-family reach (30%), f
 
 The [script](scripts/wordseg.py) aligns spellings with CMUdict pronunciations using dynamic programming, finds chunks with Aho–Corasick, ranks splits by cost and suggests similar spellings or sounds. At runtime it requests up to 40,000 English frequency entries before filtering; a separate top-30,000 input is used to build the spelling counts. Filtered ASCII French and German forms can supply chunks. That is not French or German pronunciation analysis; the teaching skill can still discuss accented words.
 
-`--profile general` marks familiar school vocabulary. The default `raelon` profile also considers CET-4 and frequent French and German forms. Use `--json` for structured output. A ranked split can be a mnemonic rather than an etymology. The displayed CMUdict pronunciation is not selected by word sense, and the near-sound search can consider other pronunciations.
+`--profile general` marks familiar words from the bundled school lists; the default `raelon` profile also considers CET-4 and frequent French and German forms. In the script, the profile changes familiarity markers, not split rankings. The markers do not measure your vocabulary. The skill may prefer a starred cue when writing a card. Use `--json` for structured output. A ranked split can be a mnemonic rather than an etymology. Sound matching ignores stress and can consider other pronunciations; check the intended sense and pronunciation before using a cue.
 
 ## Evaluation and data sources
 
-The [research log](research/RESEARCH_LOG.md) reports **27 of 28** held-out listening pairs surfaced in at least one lookup direction. The set is small, and the split separates pairs rather than vocabulary items. This is not two-way recall, accuracy of the explanations or a learner-retention result. In a current smoke test, `fare` listed `fair`, but `fair` did not list `fare` in its top four. See the [confusable-word list](notes/homophones.md) for practice and [data sources](DATA_SOURCES.md) for provenance and upstream terms.
+The [research log](research/RESEARCH_LOG.md) reports that **27 of 28** held-out listening pairs appeared in the collision hints in at least one lookup direction. Six pairs shared at least one word with development or validation. This does not measure recall on unseen vocabulary, two-way recall, accuracy of explanations or learner retention. In a separate smoke test, `fare` listed `fair`, but `fair` did not list `fare` in its first four hints. See the [benchmark word pairs](research/listening_pairs.txt) for the sample and [data sources](DATA_SOURCES.md) for provenance and upstream terms.
 
 ## References
 

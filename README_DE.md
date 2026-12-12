@@ -8,7 +8,7 @@ In `consolidate` steckt `solid`: Stell dir vor, wie lose Ziegel zu einer stabile
 
 ## Schnellstart
 
-**Den Skill allein nutzen.** Lege [SKILL.md](SKILL.md) im Claude-Skill-Verzeichnis ab, zum Beispiel unter `~/.claude/skills/word-forge/SKILL.md`, oder lade die Datei als eigenen Skill hoch, falls deine Umgebung das unterstützt. Probiere etwa „Erkläre consolidate mit einer einprägsamen Szene“ oder „Hilf mir, fare und fair auseinanderzuhalten“. Das Python-Werkzeug ist optional.
+**Den Skill installieren.** Lege für [Claude Code](https://code.claude.com/docs/en/skills) die Datei [SKILL.md](SKILL.md) unter `~/.claude/skills/word-forge/SKILL.md` ab. Aktiviere für [Claude im Web](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) die Codeausführung und lade ein ZIP hoch, das auf oberster Ebene den Ordner `word-forge/` mit `SKILL.md` enthält. Probiere „Hilf mir, fare und fair auseinanderzuhalten“. Ein ZIP mit der Anleitung allein belegt nicht, dass das Python-Hilfsprogramm lief. Wenn das Hilfsprogramm nicht läuft, nutze die manuelle Vorgehensweise aus der Anleitung.
 
 **Das englische Hilfsprogramm ausführen.** Verwende im ausgecheckten Repository [uv](https://docs.astral.sh/uv/):
 
@@ -48,11 +48,11 @@ Die [Skill-Anleitung](SKILL.md) bewertet nach Reichweite der Wortfamilie (30 %),
 
 Das [Skript](scripts/wordseg.py) ordnet CMUdict-Aussprachen per dynamischer Programmierung dem Schriftbild zu, findet Wortteile mit Aho–Corasick, sortiert Unterteilungen nach Kosten und schlägt ähnlich klingende oder geschriebene Wörter vor. Zur Laufzeit fragt es bis zu 40.000 englische Häufigkeitseinträge vor der Filterung ab. Die Schreibtabelle entsteht separat aus einer Liste mit 30.000 Einträgen. Gefilterte französische und deutsche ASCII-Formen dienen als Bausteine, nicht zur Ausspracheanalyse dieser Sprachen. Der Skill kann auch Wörter mit diakritischen Zeichen erklären.
 
-`--profile general` markiert Schulwortschatz als vertraut. Das Standardprofil `raelon` berücksichtigt zusätzlich CET-4 und häufige französische und deutsche Formen. `--json` liefert strukturierte Ausgabe. Eine hoch bewertete Unterteilung kann eine Merkhilfe sein. Die angezeigte CMUdict-Aussprache wird nicht nach Wortbedeutung gewählt; bei der Suche nach ähnlichen Lautungen können weitere Varianten einfließen.
+`--profile general` markiert Wörter aus den mitgelieferten Schulwortlisten als vertraut. Das Standardprofil `raelon` berücksichtigt zusätzlich CET-4 und häufige französische und deutsche Formen. Im Skript ändert das Profil nur die Markierungen, nicht die Rangfolge der Unterteilungen. Es misst nicht deinen Wortschatz. Der Skill kann beim Erstellen der Lernkarte einen markierten Vorschlag bevorzugen. `--json` liefert strukturierte Ausgabe. Eine Unterteilung kann eine Merkhilfe sein, ohne die Wortherkunft zu erklären. Beim Lautvergleich wird die Betonung ignoriert; auch andere Aussprachevarianten können einfließen. Prüfe vor der Verwendung als Merkhilfe die gemeinte Bedeutung und Aussprache.
 
 ## Auswertung und Datenquellen
 
-Laut [Forschungsprotokoll](research/RESEARCH_LOG.md) wurden **27 von 28** zurückgehaltenen Hör-Verwechslungspaaren bei mindestens einer der beiden Suchrichtungen angezeigt. Die Stichprobe ist klein; getrennt wurden Paare, nicht einzelne Wörter. Das misst weder beidseitige Treffer noch die Richtigkeit der Hinweise oder die Gedächtnisleistung. Im Kurztest zeigte `fare` den Treffer `fair`; in den ersten vier Vorschlägen zu `fair` fehlte `fare`. Zum Üben gibt es die [Liste leicht verwechselbarer Wörter](notes/homophones.md). Die [Datenquellen](DATA_SOURCES.md) dokumentieren Herkunft und Bedingungen.
+Laut [Forschungsprotokoll](research/RESEARCH_LOG.md) tauchten **27 von 28** zurückgehaltenen Wortpaaren in mindestens einer Suchrichtung in den Verwechslungshinweisen auf. Sechs Paare teilten mindestens ein Wort mit der Entwicklungs- oder Validierungsmenge. Das misst weder Treffer bei unbekanntem Wortschatz oder in beiden Richtungen noch die Richtigkeit der Erklärungen oder den Lernerfolg. In einem separaten Kurztest zeigte `fare` den Treffer `fair`; in den ersten vier Vorschlägen zu `fair` fehlte `fare`. Siehe [Wortpaare aus dem Test](research/listening_pairs.txt) und [Datenquellen](DATA_SOURCES.md).
 
 ## Quellen
 

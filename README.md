@@ -8,7 +8,7 @@
 
 ## 快速开始
 
-**只用技能。** 把 [SKILL.md](SKILL.md) 放到 Claude 技能目录下，例如 `~/.claude/skills/word-forge/SKILL.md`，或按宿主支持的方式上传自定义技能。先试「用一个好记的场景讲 consolidate」或「帮我区分 fare 和 fair」。技能可以独立使用；下面的 Python 工具是可选的。
+**安装技能。** 在 [Claude Code](https://code.claude.com/docs/en/skills) 中，将 [SKILL.md](SKILL.md) 放到 `~/.claude/skills/word-forge/SKILL.md`。在 [Claude 网页版](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) 中，启用代码执行，再上传 ZIP；压缩包顶层须是包含 `SKILL.md` 的 `word-forge/` 文件夹。可以先试「帮我区分 fare 和 fair」。只打包说明文件并不表示 Python 辅助工具已运行；没有运行时，按技能说明做手动分析。
 
 **运行英文辅助工具。** 从仓库根目录运行（需要 [uv](https://docs.astral.sh/uv/)）：
 
@@ -48,11 +48,11 @@ uv run --no-project --with wordfreq --with cmudict scripts/wordseg.py --profile 
 
 [脚本](scripts/wordseg.py)用动态规划对齐 CMUdict 的发音与拼写，用 Aho–Corasick 搜索词块，再按代价排序切分，并给出形近、音近候选。运行时向 wordfreq 请求前 40,000 个英语词，再进行筛选；拼写统计表由另一套前 30,000 词的流程生成。脚本也把筛过的法德高频 ASCII 词形当切分线索，不等于支持法德发音分析；教学技能仍可讲带变音符号的单词。
 
-`--profile general` 以初高中词表标记熟词；默认的 `raelon` 还考虑四级词表和法德高频词。需要机器读结果时用 `--json`。首选切分可能是助记而非词源；脚本显示的是选定的 CMUdict 读音，不按词义选音，近音搜索也可能考虑其他读音。
+`--profile general` 按附带的初高中词表标记熟词；默认的 `raelon` 还考虑四级词表和法德高频词。配置只改变脚本的熟词标记，不改变切分排序，也不是对个人词汇量的测量；技能选助记时可能优先考虑带星号的候选。需要机器读结果时用 `--json`。首选切分可以是助记，不代表词源。近音搜索忽略重音，也可能考虑其他读音；记忆前请结合词义和例句核对读音。
 
 ## 评测与数据来源
 
-[研究日志](research/RESEARCH_LOG.md)记录：在 28 对预留的听力易混词中，有 **27 对**在查询任一方向时至少有一边列出另一词。词对规模小，拆分按词对而非词汇隔离。这不是双向召回、提示准确率或学习者记忆效果。实测 `fare` 会列出 `fair`，反查 `fair` 时 `fare` 没进入前四条；[易混词列表](notes/homophones.md)可用作额外练习。三份附带数据及各自的上游条款见[数据来源](DATA_SOURCES.md)。
+[研究日志](research/RESEARCH_LOG.md)记录：28 对历史保留的听力易混词中，有 **27 对**在至少一个查询方向出现在易混提示中。其中 6 对与开发或验证集共享单词；这不是未见词汇的召回率、双向召回、解释准确率或记忆效果。独立试跑中，`fare` 列出了 `fair`，反查时 `fare` 未进入前四条。[测试用词对](research/listening_pairs.txt)可供查看样本，三份附带数据及各自的上游条款见[数据来源](DATA_SOURCES.md)。
 
 ## 参考资料
 
