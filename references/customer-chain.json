@@ -1,0 +1,50 @@
+[
+  {
+    "word": "customer",
+    "saved_chain": {
+      "cost": 3.71216,
+      "parts": [
+        {
+          "chunk": "custom",
+          "source": "custom",
+          "op": "whole",
+          "at": 0,
+          "recipe": [
+            {
+              "chunk": "cu",
+              "source": "cute",
+              "op": "prefix",
+              "at": 2
+            },
+            {
+              "chunk": "stom",
+              "source": "stomach",
+              "op": "prefix",
+              "at": 4,
+              "recipe": [
+                {
+                  "chunk": "sto",
+                  "source": "stop",
+                  "op": "prefix",
+                  "at": 3
+                },
+                {
+                  "chunk": "mach",
+                  "source": "match",
+                  "op": "delete",
+                  "at": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "chunk": "er",
+          "source": "er",
+          "op": "whole",
+          "at": 0
+        }
+      ]
+    }
+  }
+]

@@ -2,6 +2,8 @@
 
 [中文](README.md) · [English](README_EN.md) · **Deutsch**
 
+[Merkhilfen, Beispiele und Entwicklung (auf Chinesisch)](notes/spelling-guide.md)
+
 Word Forge ist ein Claude-Skill für Wortschatz auf den Niveaus B1–C2 in Englisch, Deutsch und Französisch. Die Lernkarten erklären die Wörter auf Chinesisch. Der Skill vergleicht Wortbausteine, Laute, vertraute Wörter und konkrete Bilder, um eine einprägsame Merkhilfe zu finden. **Eine nützliche Unterteilung darf bleiben. Ohne belegte Herkunft wird sie als Merkhilfe gekennzeichnet.**
 
 In `consolidate` steckt `solid`: Stell dir vor, wie lose Ziegel zu einer stabilen Mauer werden. „Consolidate your knowledge“ bedeutet, Wissen zu festigen; „consolidate several files into one“ bedeutet, Dateien zusammenzuführen.
@@ -48,7 +50,13 @@ Die [Skill-Anleitung](SKILL.md) bewertet nach Reichweite der Wortfamilie (30 %),
 
 Das [Skript](scripts/wordseg.py) ordnet CMUdict-Aussprachen per dynamischer Programmierung dem Schriftbild zu, findet Wortteile mit Aho–Corasick, sortiert Unterteilungen nach Kosten und schlägt ähnlich klingende oder geschriebene Wörter vor. Zur Laufzeit fragt es bis zu 40.000 englische Häufigkeitseinträge vor der Filterung ab. Die Schreibtabelle entsteht separat aus einer Liste mit 30.000 Einträgen. Gefilterte französische und deutsche ASCII-Formen dienen als Bausteine, nicht zur Ausspracheanalyse dieser Sprachen. Der Skill kann auch Wörter mit diakritischen Zeichen erklären.
 
-`--profile general` markiert Wörter aus den mitgelieferten Schulwortlisten als vertraut. Das Standardprofil `raelon` berücksichtigt zusätzlich CET-4 und häufige französische und deutsche Formen. Im Skript ändert das Profil nur die Markierungen, nicht die Rangfolge der Unterteilungen. Es misst nicht deinen Wortschatz. Der Skill kann beim Erstellen der Lernkarte einen markierten Vorschlag bevorzugen. `--json` liefert strukturierte Ausgabe. Eine Unterteilung kann eine Merkhilfe sein, ohne die Wortherkunft zu erklären. Beim Lautvergleich wird die Betonung ignoriert; auch andere Aussprachevarianten können einfließen. Prüfe vor der Verwendung als Merkhilfe die gemeinte Bedeutung und Aussprache.
+`--profile general` markiert Wörter aus den mitgelieferten Schulwortlisten als vertraut. Das Standardprofil `raelon` berücksichtigt zusätzlich CET-4 und häufige französische und deutsche Formen. Das Profil legt die Markierungen und den englischen Grundwortschatz für `--chains` fest. Es misst nicht deinen Wortschatz. Der Skill kann beim Erstellen der Lernkarte einen markierten Vorschlag bevorzugen. `--json` liefert strukturierte Ausgabe. Eine Unterteilung kann eine Merkhilfe sein, ohne die Wortherkunft zu erklären. Beim Lautvergleich wird die Betonung ignoriert; auch andere Aussprachevarianten können einfließen. Prüfe vor der Verwendung als Merkhilfe die gemeinte Bedeutung und Aussprache.
+
+Beim Verpacken des Skills auch `scripts/` und `references/` aufnehmen. Die [wortübergreifende Suche](scripts/anchors.py) nutzt vertraute Wörter aus `--anchors` und gespeicherte Vorschläge aus `--reuse`.
+
+```bash
+uv run --no-project --with wordfreq --with cmudict scripts/wordseg.py customer --anchors cute,stop,match,er --k 3
+```
 
 ## Auswertung und Datenquellen
 

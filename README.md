@@ -2,6 +2,8 @@
 
 **中文** · [English](README_EN.md) · [Deutsch](README_DE.md)
 
+[拆词指南与迭代记录](notes/spelling-guide.md) · 从 secret 的熟词拼组到 customer 的多层拆分，按错拼类型查例子。
+
 面向 B1–C2 英语、德语和法语学习的 Claude 词汇技能，卡片默认用中文解释。它比较词根、发音、熟词和具体画面等线索，优先给一条能帮你想起词义和拼写的提示。**能记住的拆法可以保留，但不把它写成真实词源。**
 
 `consolidate`：抓住完整的 `solid`，想象把零散的砖砌成一面稳固的墙。用 `consolidate your knowledge` 记「巩固」，用 `consolidate several files into one` 记「整合」。
@@ -48,7 +50,13 @@ uv run --no-project --with wordfreq --with cmudict scripts/wordseg.py --profile 
 
 [脚本](scripts/wordseg.py)用动态规划对齐 CMUdict 的发音与拼写，用 Aho–Corasick 搜索词块，再按代价排序切分，并给出形近、音近候选。运行时向 wordfreq 请求前 40,000 个英语词，再进行筛选；拼写统计表由另一套前 30,000 词的流程生成。脚本也把筛过的法德高频 ASCII 词形当切分线索，不等于支持法德发音分析；教学技能仍可讲带变音符号的单词。
 
-`--profile general` 按附带的初高中词表标记熟词；默认的 `raelon` 还考虑四级词表和法德高频词。配置只改变脚本的熟词标记，不改变切分排序，也不是对个人词汇量的测量；技能选助记时可能优先考虑带星号的候选。需要机器读结果时用 `--json`。首选切分可以是助记，不代表词源。近音搜索忽略重音，也可能考虑其他读音；记忆前请结合词义和例句核对读音。
+`--profile general` 按附带的初高中词表标记熟词；默认的 `raelon` 还考虑四级词表和法德高频词。配置影响普通切分的熟词标记，也为 `--chains` 提供默认英语熟词范围；技能选助记时可能优先考虑带星号的候选。需要机器读结果时用 `--json`。首选切分可以是助记，不代表词源。近音搜索忽略重音，也可能考虑其他读音；记忆前请结合词义和例句核对读音。
+
+跨词拆分需要 [anchors.py](scripts/anchors.py)。用 `--anchors` 指定熟词，用 `--reuse` 读取保存的路线。打包时一并放入 `scripts/` 和 `references/`。
+
+```bash
+uv run --no-project --with wordfreq --with cmudict scripts/wordseg.py customer --anchors cute,stop,match,er --k 3
+```
 
 ## 评测与数据来源
 

@@ -508,16 +508,59 @@ def render(r):
     if multi: out.append('  一块多义（挑最好编画面的那个）：' + '；'.join(multi))
     out.append('  贪心对照：' + ' | '.join(r['greedy']))
     if r['collide']: out.append('  碰撞：' + '；'.join(r['collide']))
+    if 'chains' in r:
+        from anchors import render_chain
+        if 'saved_chain' in r:
+            out.append('  已保存的拼写路线：' + render_chain(r['word'], r['saved_chain']['parts']))
+        saved_parts = r.get('saved_chain', {}).get('parts')
+        for plan in r['chains']:
+            if plan['parts'] != saved_parts:
+                out.append('  熟词路线：' + render_chain(r['word'], plan['parts']))
+        if not r['chains'] and 'saved_chain' not in r:
+            out.append('  当前熟词和搜索深度内没有完整的跨词拼法。')
     return '\n'.join(out)
 
 if __name__ == '__main__':
-    args = [a for a in sys.argv[1:] if not a.startswith('--')]
-    k = int(sys.argv[sys.argv.index('--k') + 1]) if '--k' in sys.argv else 3
-    if '--k' in sys.argv: args.remove(str(k))
-    if '--profile' in sys.argv:   # general：大部分中国学习者；raelon（默认）：加四级和德法语
-        PROFILE = sys.argv[sys.argv.index('--profile') + 1]; args.remove(PROFILE)
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument('words', nargs='+')
+    parser.add_argument('--k', type=int, default=3)
+    parser.add_argument('--profile', choices=['general', 'raelon'], default=PROFILE)
+    parser.add_argument('--json', action='store_true')
+    parser.add_argument('--chains', action='store_true', help='额外搜索可逐步学会的熟词路线')
+    parser.add_argument('--anchors', help='已熟悉的词或词缀，用逗号分隔，如 cute,stop,match,er')
+    parser.add_argument('--via', help='限定可先学的中间词（默认从词表自动找），逗号分隔')
+    parser.add_argument('--reuse', help='从先前的 --json 文件复用拼写路线')
+    args = parser.parse_intermixed_args()
+    if args.k < 1:
+        parser.error('--k must be positive')
+    PROFILE = args.profile
     words, cmu, foreign = load()
     ac = AC(sorted(set(words) | set(MORPH) | set(foreign)))
-    res = [analyze(a, words, cmu, ac, k, foreign) for a in args]
-    if '--json' in sys.argv: print(json.dumps(res, ensure_ascii=False, indent=1, default=str))
+    res = [analyze(a, words, cmu, ac, args.k, foreign) for a in args.words]
+    if args.chains or args.anchors is not None or args.via is not None or args.reuse:
+        from anchors import AnchorSearch, load_recipes
+        def word_list(raw):
+            terms = {s.strip().lower() for s in raw.split(',')}
+            if any(not w.isascii() or not w.isalpha() for w in terms):
+                parser.error('expected comma-separated English words')
+            return terms
+        roots = word_list(args.anchors) if args.anchors is not None else (known_en() or {w for w, freq in words.items() if freq >= 5})
+        via = word_list(args.via) if args.via is not None else None
+        saved = {}
+        if args.reuse:
+            try:
+                with open(args.reuse, encoding='utf-8') as f:
+                    saved = load_recipes(json.load(f))
+            except (OSError, ValueError, KeyError, AttributeError, TypeError, RecursionError) as exc:
+                parser.error(f'invalid --reuse file: {exc}')
+        if args.anchors is None:
+            # A saved route takes precedence over a curriculum guess about familiarity.
+            roots = (roots | {'er'}) - saved.keys()
+        search = AnchorSearch(roots, words, saved, via)
+        for r in res:
+            r['chains'] = search.search(r['word'], args.k)
+            if r['word'] in saved:
+                r['saved_chain'] = saved[r['word']].export()
+    if args.json: print(json.dumps(res, ensure_ascii=False, indent=1, default=str))
     else: print('\n\n'.join(render(r) for r in res))

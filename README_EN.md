@@ -2,6 +2,8 @@
 
 [中文](README.md) · **English** · [Deutsch](README_DE.md)
 
+[Spelling strategies, examples and revision history (Chinese)](notes/spelling-guide.md)
+
 Word Forge is a Claude vocabulary skill for B1–C2 English, German and French. Cards explain the word in Chinese. The skill compares roots, sounds, familiar chunks and vivid scenes to find one cue worth remembering. **A useful spelling split is welcome; label it as a mnemonic unless its origin is verified.**
 
 For `consolidate`, spot `solid` and picture loose bricks joined into a solid wall. “Consolidate your knowledge” means strengthening what you know; “consolidate several files into one” means combining them.
@@ -48,7 +50,13 @@ The [skill instructions](SKILL.md) rank candidates by word-family reach (30%), f
 
 The [script](scripts/wordseg.py) aligns spellings with CMUdict pronunciations using dynamic programming, finds chunks with Aho–Corasick, ranks splits by cost and suggests similar spellings or sounds. At runtime it requests up to 40,000 English frequency entries before filtering; a separate top-30,000 input is used to build the spelling counts. Filtered ASCII French and German forms can supply chunks. That is not French or German pronunciation analysis; the teaching skill can still discuss accented words.
 
-`--profile general` marks familiar words from the bundled school lists; the default `raelon` profile also considers CET-4 and frequent French and German forms. In the script, the profile changes familiarity markers, not split rankings. The markers do not measure your vocabulary. The skill may prefer a starred cue when writing a card. Use `--json` for structured output. A ranked split can be a mnemonic rather than an etymology. Sound matching ignores stress and can consider other pronunciations; check the intended sense and pronunciation before using a cue.
+`--profile general` marks familiar words from the bundled school lists; the default `raelon` profile also considers CET-4 and frequent French and German forms. The profile sets familiarity markers and supplies the default English vocabulary for `--chains`. The markers do not measure your vocabulary. The skill may prefer a starred cue when writing a card. Use `--json` for structured output. A ranked split can be a mnemonic rather than an etymology. Sound matching ignores stress and can consider other pronunciations; check the intended sense and pronunciation before using a cue.
+
+Include `scripts/` and `references/` when packaging the skill. [Cross-word search](scripts/anchors.py) accepts familiar words via `--anchors` and saved plans via `--reuse`.
+
+```bash
+uv run --no-project --with wordfreq --with cmudict scripts/wordseg.py customer --anchors cute,stop,match,er --k 3
+```
 
 ## Evaluation and data sources
 
